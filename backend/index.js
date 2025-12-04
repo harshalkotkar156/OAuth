@@ -4,10 +4,13 @@ const app = express();
 require('dotenv').config();
 require('./models/dbConnect');
 const authRoutes = require('./routes/authRoutes');
+const noteRoutes = require('./routes/noteRoutes');
 const PORT = process.env.PORT || 8080;
 
 app.use(cors());
-app.use('/auth/', authRoutes); // <- NEW LINE
+app.use(express.json());
+app.use('/auth/', authRoutes);
+app.use('/notes/', noteRoutes);
 
 app.all('*', (req, res, next) => {
     next(new AppError(`Can't find ${req.originalUrl} on the server`, 404));

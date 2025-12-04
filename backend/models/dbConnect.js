@@ -1,7 +1,7 @@
 const mongoose = require('mongoose');
 
 const DB = process.env.MONGO_URL;
-console.log('DB--', DB);
+// console.log('DB--', DB);
 mongoose
     .connect(DB)
     .then(() => {
